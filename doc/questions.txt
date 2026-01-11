@@ -1,0 +1,93 @@
+Q1: When a product is recalled, what terms and conditions have been set up by Kroger with their Vendors? Provide more details of each clause as well.
+
+Ans: Based on the provided context, specifically from EXHIBIT C - KROGER BILLING POLICY FOR RECALLS AND WITHDRAWALS (Page 15 of 26), the following terms and conditions have been set up by Kroger with their Vendors in case of a product recall:
+
+     1. The Vendor will be charged for:
+     	* Delivered Cost of Products (FCB cost times the number of retail units)
+     	* Administrative Costs (based on the number of stores included in the recall, multiplied by 20% of the fair wage rate established by each Kroger Division)
+     	* Class I recalls are calculated using a 30% rate
+     	* Distribution Centers:
+     		+ Class I Recall: $500 per recall
+     		+ Class II Recall: $300 per recall
+     		+ Class III/Recalls/Withdrawals: $200 per recall/withdrawal
+     	* General Office Administrative Costs (billed to Vendor on a cost-per-occasion basis)
+     2. Store Handling Cost:
+     	* Based on the time each store spends on the recall/withdrawal (one hour minimum), multiplied by the fair wage rate established by each Kroger Division
+     3. Warehouse Handling Cost:
+     	* Based on the average warehouse rate, including fringes, multiplied by the total number of hours involved
+     4. Shipping Cost to Stores:
+     	* Based on cents per cwt. cost for shipping that product category times cwt. shipped to stores and also from stores
+     5. Actual Freight for Products Returned:
+     	* Charged at the actual freight cost for the products returned to Vendor, if Kroger has to arrange
+     6. Disposal Cost:
+     	* Charged for any identifiable disposal costs
+     7. Special Handling Cost:
+     	* Charged for any identifiable special handling costs
+     8. Customer Refunds:
+     	* Charged for any customer refunds for returned Products
+     9. Manufacturing Downtime:
+     	* Calculated as (# of widgets produced per minute / # of widgets in a case) * 60 minutes * variable overhead rate per case
+
+     Citations:
+
+     EXHIBIT C - KROGER BILLING POLICY FOR RECALLS AND WITHDRAWALS (Page 15 of 26)
+
+     1. Item: Delivered Cost of Products
+     2. Item: Administrative Costs
+     3. Item: Class I recalls are calculated using a 30% rate
+     4. Item: Distribution Centers
+     5. Item: General Office Administrative Costs
+     6. Item: Store Handling Cost
+     7. Item: Warehouse Handling Cost
+     8. Item: Shipping Cost to Stores
+     9. Item: Actual Freight for Products Returned
+     10. Item: Disposal Cost
+     11. Item: Special Handling Cost
+     12. Item: Customer Refunds
+     13. Item: Manufacturing Downtime
+
+Q2: A Korger vendor has not recieved their payments and has some questions related to that. What should the vendor do? Provide details whereever necessary to help the vendor.
+Ans:According to Section 10 of EXHIBIT E, "Vendor must reference a Kroger Purchase Order number and Vendor’s invoice number when making inquiries or initiating correspondence."
+
+    So, the vendor should:
+
+    1. Reference their Kroger Purchase Order number
+    2. Reference their invoice number
+    3. Make inquiries or initiate correspondence with Kroger regarding payment discrepancies.
+
+    Additionally, Section 4 of EXHIBIT E states that "Kroger will notify Vendor of invoice payment discrepancies by advice messages on check stubs." Therefore, the vendor should also:
+
+    1. Check their check stubs for any advice messages related to payment discrepancies.
+    2. Make inquiries or initiate correspondence with Kroger within 90 days following issuance of the advice message.
+
+    Citations:
+    - Section 10: EXHIBIT E - Accounting Office Vendor must provide a separate invoice for each Kroger Purchase Order shipped...
+    - Section 4: EXHIBIT E - Accounting Office Vendor must reference a Kroger Purchase Order number and Vendor’s invoice number when making inquiries or initiating correspondence...
+
+Q3: I may have submitted some incorrect data for claims to the City of San Fransisco. What issues may I face due this incorrect claim data?
+Ans: I don't know.
+
+     However, according to Section 21.35 of the San Francisco Administrative Code, which is incorporated into this Agreement (Section 3.5), a contractor or subcontractor will be deemed to have submitted a false claim if they knowingly present or cause to be presented to an officer or employee of the City a false claim or request for payment or approval.
+
+     Therefore, it's possible that submitting incorrect data for claims may be considered as presenting a false claim, which could lead to issues such as:
+
+     * Liability to the City for statutory penalties set forth in Section 21.35.
+     * Potential termination of this Agreement (Section 5.1.6).
+
+     However, I do not have enough information to provide a definitive answer.
+
+
+Q4: I am hiring new labor for my contract work, how do I find out what the wages/salary I will need to pay them?
+Ans: According to Section 3.6.7 of the Administrative Code, Covered Services are subject to compliance monitoring and enforcement by the DIR and/or OLSE.
+
+     To determine the prevailing rate of wages for your contract work, you should refer to Section 3.6.7, which states that:
+
+     "...Covered Services to be performed under this Agreement are subject to compliance monitoring and enforcement of prevailing wage requirements by the DIR and/or OLSE."
+
+     Section 3.6.8 also mentions "the general prevailing rate of wages as herein specified", but it does not provide further information on how to determine this rate.
+
+     However, Section 22(e)(6) of the Administrative Code states that Contractor shall keep or cause to be kept complete and accurate payroll records for all trade workers performing Covered Services, which includes the rate of pay (including rates of contributions for, or costs assumed to provide fringe benefits).
+
+     It is likely that you will need to contact the DIR or OLSE directly to inquire about the prevailing rate of wages for your specific contract work.
+
+

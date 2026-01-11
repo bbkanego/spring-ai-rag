@@ -1,0 +1,56 @@
+logging:
+    config: classpath:logback-spring.xml
+
+spring:
+    application:
+        name: ai
+    datasource:
+        seerworks:
+            url: jdbc:postgresql://localhost:5432/seerworksdb?schema=seerworks
+            username: ${DB_USER}
+            password: ${DB_PASSWORD}
+        sqlrag:
+            url: jdbc:postgresql://localhost:5432/employees?schema=employees
+            username: ${DB_USER}
+            password: ${DB_PASSWORD}
+    jpa:
+        database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+    # https://docs.spring.io/spring-ai/reference/api/vectordbs/pgvector.html
+    ai:
+      ollama:
+        base-url: http://localhost:11434
+        chat:
+          options:
+            model: llama3.1:8b #mistral:7b #gemma3:12b #llama3.1:8b
+            temperature: 0.5
+            max-tokens: 100000
+        embedding:
+          # we are not using llama3.1 as the embedding model since it produces dimensions that
+          # are 4096 zize and pgvector only supports a max of 1536.
+          # nomic-embed-text creates dimensions of 768 so this works with pgvector
+          model: nomic-embed-text
+          enabled: true
+        init:
+          pull-model-strategy: never
+      observation:
+        enabled: false
+      mcp:
+        client:
+          type: sync
+          name: employee-sql-bot
+          streamable-http:
+            connections:
+              empdb-mcp-server:
+                url: http://localhost:8084
+                endpoint: /mcp # default endpoint that Spring assumes is /mcp, so ideally we do not need to define this
+
+#        this is ONLY needed if you are using autoconfiguration. But in our case we are seeting up the vector store manually.
+#        vectorstore:
+#            pgvector:
+#                schema-name: seerworks
+#                index-type: HNSW
+#                distance-type: COSINE_DISTANCE
+#                dimensions: 768 # need to make sure this matches the zize of the embedding col in vectore_store table
+#                #batching-strategy: TOKEN_COUNT # Optional: Controls how documents are batched for embedding
+#                max-document-batch-size: 10000 # Optional: Maximum number of documents per batch

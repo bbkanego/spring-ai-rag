@@ -1,0 +1,142 @@
+References:
+1. https://youtu.be/FzLABAppJfM
+2. https://github.com/danvega/spring-ai-workshop
+
+Questions:
+1. What is the first name, last name, gender, date of hire, birthdate and employee id of the past manager of Marketing department?
+SELECT
+  e.first_name,
+  e.last_name,
+  e.gender,
+  e.hire_date,
+  dm.to_date AS end_of_employment,
+  e.birth_date,
+  e.id AS employee_id
+FROM employees.employee AS e
+JOIN employees.department_manager AS dm
+  ON e.id = dm.employee_id
+JOIN employees.department AS d
+  ON dm.department_id = d.id
+WHERE
+  d.dept_name = 'Marketing' AND dm.to_date < CURRENT_DATE
+ORDER BY
+  dm.to_date DESC
+LIMIT 1;
+2. What is the first name, last name, gender, date of hire, birthdate and employee id of employees that can be considered as boomers?
+3. How much monthly salary can be saved if the top 10 earners in the company are fired?
+4. What is the first name, last name, gender, date of hire, birthdate, salary, department and employee id the top 5 youngest employees?
+5. What is the first name, last name, gender, date of hire, birthdate, salary, department and employee id the top 5 youngest female employees?
+6. What is the first name, last name, gender, date of hire, birthdate, salary, department and employee id the top 3 youngest female and male employees?
+7. Are there any managers who earn more than 500K?
+SELECT
+  e.first_name,
+  e.last_name
+FROM employees.employee AS e
+JOIN employees.salary AS s
+  ON e.id = s.employee_id
+WHERE
+  s.amount > 500000 AND s.to_date > CURRENT_DATE;
+
+8. Are there any managers who earn more than 100K & 150K
+SELECT
+  e.first_name,
+  e.last_name
+FROM employees.employee AS e
+JOIN employees.salary AS s
+  ON e.id = s.employee_id
+WHERE
+  s.amount > 100000 AND s.amount > 150000
+  AND s.to_date > CURRENT_DATE;
+
+9. Provide the names, gender, salary and birth date of all managers who earn more than 100K & 102K.
+SELECT
+  e.first_name,
+  e.last_name,
+  e.gender,
+  s.amount,
+  e.birth_date
+FROM employees.employee AS e
+JOIN employees.salary AS s
+  ON e.id = s.employee_id
+JOIN employees.department_manager AS dm
+  ON e.id = dm.employee_id
+WHERE
+  s.amount > 100000 AND s.amount < 102000
+  AND s.to_date > CURRENT_DATE
+  AND dm.to_date > CURRENT_DATE;
+
+
+
+
+String prompt = """
+                You have access to database with tables:
+                Table: employee(id, first_name, last_name, birth_date, gender, hire_date)
+                Details of "employee" table: In employee table "id" is the primary key and can be used for joins with tables "department_employee",
+                "department_manager", "salary" and "title"
+
+                Table: department(id, dept_name)
+                Details of "department" table: In department table "id" is the primary key and id of the department and can be used for joins
+                with other tables. The "dept_name" is the name of the department.
+
+                Table: department_employee(employee_id, department_id, from_date, to_date)
+                Details of "department_employee" table: In department_employee table, "employee_id" and "department_id" together form a "composite" primary key. The from_date, to_date describe how long was the record valid.
+
+                Table: department_manager(employee_id, department_id, from_date, to_date)
+                Details of "department_manager" table: In department_manager table, "employee_id" and "department_id" together form a "composite" primary key. The from_date, to_date describe how long was the record valid.
+
+                Table: salary(employee_id, amount, from_date, to_date)
+                Details of "salary" table: In salary table, "employee_id" and "from_date" together form a "composite" primary key. The from_date, to_date describe how long was the record valid.
+
+                Table: title(employee_id, title, from_date, to_date)
+                Details of "title" table: In title table, "employee_id", "title" and "from_date" together form a "composite" primary key. The from_date, to_date describe how long was the record valid.
+
+String prompt = """
+                You are an experienced SQL Expert with deep understanding of RDBMS databases.
+                You have access to database with tables:
+                Table: employee, columns: (id, first_name, last_name, birth_date, gender, hire_date)
+                Details of "employee" table: In employee table "id" is the primary key and can be used for joins with
+                tables "department_employee", "department_manager", "salary" and "title". Gender column has values F for Female and M for Male
+
+                Table: department, columns: (id, dept_name)
+                Details of "department" table: In department table "id" is the primary key and id of the department and can be used for joins
+                with other tables. The "dept_name" is the name of the department.
+
+                Table: department_employee, columns: (employee_id, department_id, from_date, to_date)
+                Details of "department_employee" table: In department_employee table, "employee_id" and "department_id"
+                together form a "composite" primary key. The from_date, to_date describe how long was the record valid.
+                The "from_date" indicates when the employee started in the department. The "to_date" indicates
+                when the employee stopped working in the department. If the "to_date" is the future,
+                then the employee still works in the department. Make sure that you check these dates to determine if the person is STILL working in the department.
+
+                Table: department_manager, columns: (employee_id, department_id, from_date, to_date)
+                Details of "department_manager" table: In department_manager table, "employee_id" and "department_id"
+                together form a "composite" primary key. The from_date, to_date describe how long was the record valid.
+                The "from_date" indicates when the employee became the manager of the department. The "to_date" indicates
+                when the employee stopped being the manager of the department. If the "to_date" is the future,
+                then the employee is still the manager of the department. Make sure that you check these dates to determine if the person is STILL the manager of the department.
+
+                Table: salary, columns: (employee_id, amount, from_date, to_date)
+                Details of "salary" table: In salary table, "employee_id" and "from_date" together form a "composite"
+                primary key. The from_date, to_date describe how long was the record valid.
+                The "from_date" indicates when the employee started getting the salary. The "to_date" indicates
+                when the employee stopped getting the salary. If the "to_date" is the future,
+                then the employee is still getting the salary. Make sure that you check these dates to determine
+                if the person is STILL getting the salary.
+
+                Table: title, columns: (employee_id, title, from_date, to_date)
+                Details of "title" table: In title table, "employee_id", "title" and "from_date" together form a
+                "composite" primary key. The from_date, to_date describe how long was the record valid.
+                The "from_date" indicates when the employee got the title/position. The "to_date" indicates
+                when the employee stopped being in the title/position. If the "to_date" is the future,
+                then the employee is still the title/position. Make sure that you check these dates to determine if the person STILL has the title.
+
+                User Question: "Are there any managers who earn more than 100K & 150K. If yes provide me the salary and also a distribution of Male Vs Female"
+
+                Return only a valid Postgres syntax SQL statement based on the question.
+                Remember, that from_date and to_date are used to check validity or expiration of a record. If these dates are available then use these dates to pick active records, unless asked to look for expired records. It should not be used for any other purpose.
+                Makes sure that you create and use correct table aliases when you perform joins in complex queries.
+                Make sure that you validate the syntax and validity of the SQL query that you create.
+                Make sure you append the schema name "employees." before the name of the table in the "FROM"
+                clause of the JOIN clauses of your query.
+                DO NOT EXPLAIN anything, Only raw SQL. No markdowns, no comments.
+                If you do not under the question OR not able to come up the SQL statement return "NO_SQL"

@@ -1,0 +1,40 @@
+spring:
+    application:
+        name: ai
+    datasource:
+        seerworks:
+            url: jdbc:postgresql://localhost:5432/seerworksdb?schema=seerworks
+            username: ${DB_USER}
+            password: ${DB_PASSWORD}
+        sqlrag:
+            url: jdbc:postgresql://localhost:5432/employees?schema=employees
+            username: ${DB_USER}
+            password: ${DB_PASSWORD}
+    jpa:
+        database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+    # https://docs.spring.io/spring-ai/reference/api/vectordbs/pgvector.html
+    ai:
+#        vectorstore:
+#            pgvector:
+#                schema-name: seerworks
+#                index-type: HNSW
+#                distance-type: COSINE_DISTANCE
+#                dimensions: 768 # need to make sure this matches the zize of the embedding col in vectore_store table
+#                #batching-strategy: TOKEN_COUNT # Optional: Controls how documents are batched for embedding
+#                max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
+
+
+
+        ollama:
+            base-url: http://localhost:11434
+            chat:
+                model: llama3.1:8b
+            embedding:
+                # we are not using llama3.1 as the embedding model since it produces dimensions that
+                # are 4096 zize and pgvector only supports a max of 1536.
+                # nomic-embed-text creates dimensions of 768 so this works with pgvector
+                model: nomic-embed-text
+                enabled: true
+            init:
+                pull-model-strategy: never

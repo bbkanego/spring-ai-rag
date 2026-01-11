@@ -1,0 +1,53 @@
+logging:
+    config: classpath:logback-spring.xml
+
+spring:
+
+    application:
+        name: ai
+    datasource:
+        seerworks:
+            url: jdbc:postgresql://localhost:5432/seerworksdb?schema=seerworks
+            username: ${DB_USER}
+            password: ${DB_PASSWORD}
+        sqlrag:
+            url: jdbc:postgresql://localhost:5432/employees?schema=employees
+            username: ${DB_USER}
+            password: ${DB_PASSWORD}
+    jpa:
+        database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+    # https://docs.spring.io/spring-ai/reference/api/vectordbs/pgvector.html
+    ai:
+        vertex:
+            ai:
+                gemini:
+                    api-key: ${gemini-api-key} # this key is passed in as java env variable
+                    project-id: gen-lang-client-0040615200
+                    location: us-east1
+                    chat:
+                        options:
+                            model: gemini-pro
+                            temperature: 0.7  # we want the model to be more deterministic
+                            top-p: 1
+                            top-k: 32
+                            max-tokens: 10000
+                    embedding:
+                        model: gemini-pro
+                        enabled: true
+
+#        ollama:
+#            base-url: http://localhost:11434
+#            chat:
+#                model: gemma3:12b
+#                options:
+#                    temperature: 1
+#            embedding:
+#                # we are not using llama3.1 as the embedding model since it produces dimensions that
+#                # are 4096 zize and pgvector only supports a max of 1536.
+#                # nomic-embed-text creates dimensions of 768 so this works with pgvector
+#                model: nomic-embed-text
+#                enabled: true
+#            init:
+#                pull-model-strategy: never
+
